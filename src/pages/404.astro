@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary, localeUrl } from '../i18n';
+
+const locale = 'it';
+const t = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} title={`${t.notFound.title} · ${t.brand.name}`} noindex>
+  <section class="section min-h-[60vh]">
+    <div class="section-inner">
+      <h2 class="h2">{t.notFound.title}</h2>
+      <p class="lead mt-7">{t.notFound.text}</p>
+      <a class="btn btn-primary mt-8" href={localeUrl(locale)}>{t.notFound.back}</a>
+    </div>
+  </section>
+</BaseLayout>

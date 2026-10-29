@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { getDictionary, localeTags, publishedLocales, defaultLocale, localeUrl, type Locale } from '../i18n';
+import DisplayBar from '../components/DisplayBar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale, noindex = false } = Astro.props;
+const t = getDictionary(locale);
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const alternates = Astro.site && publishedLocales.length > 1
+  ? publishedLocales.map((code) => ({
+      code,
+      href: new URL(localeUrl(code), Astro.site).href,
+    }))
+  : [];
+---
+
+<!doctype html>
+<html lang={localeTags[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+    {alternates.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.code === defaultLocale)?.href} />
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="theme-color" content="#f2eee6" />
+    <script is:inline>
+      // Apply saved display preferences before first paint to avoid a flash.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var saved = JSON.parse(localStorage.getItem('tempero-display') || '{}');
+          ['large', 'airy', 'atkinson'].forEach(function (key) {
+            if (saved[key] === true) root.setAttribute('data-' + key, '');
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-copper focus:px-4 focus:py-2 focus:text-paper"
+    >
+      {t.skipLink}
+    </a>
+    <DisplayBar locale={locale} />
+    <div class="ruler-band ruler-top" aria-hidden="true"></div>
+    <div class="ruler-band ruler-bottom" aria-hidden="true"></div>
+    <SiteHeader locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>

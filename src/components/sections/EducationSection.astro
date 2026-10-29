@@ -1,0 +1,42 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { education } = getDictionary(Astro.props.locale);
+---
+
+<section id="formazione" class="section">
+  <div class="section-inner">
+    <div class="eyebrow">{education.eyebrow}</div>
+    <h2 class="h2">{education.title}</h2>
+    <div class="mt-14 flex flex-wrap gap-x-20 gap-y-14">
+      <div class="min-w-0 flex-[1_1_520px]">
+        <h3 class="h3">{education.studiesTitle}</h3>
+        <ul class="rule-list m-0 mt-5 list-none p-0">
+          {education.studies.map((study) => (
+            <li class="rule-item">
+              <div class="item-note font-medium">{study.period}</div>
+              <div class="item-title">{study.title}</div>
+              {study.place && <div class="item-note">{study.place}</div>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="min-w-0 flex-[1_1_320px]">
+        <h3 class="h3">{education.certificationsTitle}</h3>
+        <ul class="dot-list mt-4">
+          {education.certifications.map((entry) => <li>{entry}</li>)}
+        </ul>
+        <h3 class="h3 mt-12">{education.thesesTitle}</h3>
+        <ul class="dot-list mt-4">
+          {education.theses.map((entry) => <li>{entry}</li>)}
+        </ul>
+        <h3 class="h3 mt-12">{education.toolsTitle}</h3>
+        <p class="mt-4 mb-0">{education.tools}</p>
+      </div>
+    </div>
+  </div>
+</section>

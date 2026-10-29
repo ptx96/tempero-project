@@ -1,0 +1,110 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import { socialLinks } from '../../config/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { contact } = getDictionary(Astro.props.locale);
+const { form } = contact;
+---
+
+<section id="contatti" class="section bg-blush">
+  <div class="section-inner">
+    <div class="eyebrow">{contact.eyebrow}</div>
+    <h2 class="h2 max-w-[18em]">{contact.title}</h2>
+    <p class="lead mt-7">{contact.paragraphs[0]}</p>
+    <p class="lead mt-5">{contact.paragraphs[1]}</p>
+
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      data-contact-form
+      data-sending-label={form.sending}
+      class="card mt-10 flex max-w-[640px] flex-col gap-6 !p-8"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="hidden">
+        <label>{form.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <div class="field">
+        <label for="f-name">{form.name}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required class="input" />
+      </div>
+      <div class="field">
+        <label for="f-email">{form.email}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required class="input" />
+      </div>
+      <div class="field">
+        <label for="f-message">{form.message}</label>
+        <textarea id="f-message" name="message" rows="5" required class="input"></textarea>
+      </div>
+      <div class="flex items-start gap-3">
+        <input
+          id="f-privacy"
+          name="privacy"
+          type="checkbox"
+          required
+          class="mt-1 size-6 flex-none accent-copper"
+        />
+        <label for="f-privacy" class="text-[0.85em]">{form.privacy}</label>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          class="btn btn-primary min-h-12 cursor-pointer px-8 py-3.5 font-[inherit] text-[1em]"
+        >
+          {form.submit}
+        </button>
+        <p role="status" class="m-0 text-[0.85em] text-ink-muted" data-form-success hidden>{form.success}</p>
+        <p role="alert" class="m-0 text-[0.85em] font-medium text-ink" data-form-error hidden>{form.error}</p>
+      </div>
+    </form>
+
+    <p class="lead mt-8">{contact.followText}</p>
+    <div class="mt-4 flex flex-wrap gap-4">
+      {socialLinks.map((link) => (
+        <a class="btn" href={link.href} rel="noopener">{link.label}</a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const success = form.querySelector<HTMLElement>('[data-form-success]')!;
+    const error = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const idleLabel = button.textContent!.trim();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      success.hidden = true;
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = form.dataset.sendingLabel ?? idleLabel;
+
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        success.hidden = false;
+      } catch {
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = idleLabel;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { name, brand } = getDictionary(Astro.props.locale);
+---
+
+<section id="nome" class="section bg-band">
+  <div class="section-inner flex flex-wrap items-center gap-x-20 gap-y-10">
+    <div aria-hidden="true" class="min-w-0 flex-[0_1_220px] text-[200px]/[0.9] font-light tracking-normal text-rose-rule">
+      {brand.glyph}
+    </div>
+    <div class="min-w-0 flex-[1_1_480px]">
+      <div class="eyebrow">{name.eyebrow}</div>
+      <h2 class="h2 max-w-[18em]">{name.title}</h2>
+      <p class="mt-7 mb-0 max-w-[34em]">{name.paragraphs[0]}</p>
+      <p class="mt-5 mb-0 max-w-[34em]">{name.paragraphs[1]}</p>
+      <p class="mt-5 mb-0 max-w-[34em]">{name.paragraphs[2]}</p>
+    </div>
+  </div>
+</section>

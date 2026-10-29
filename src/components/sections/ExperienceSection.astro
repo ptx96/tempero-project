@@ -1,0 +1,66 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import { trackLinks } from '../../config/site';
+import Accordion from '../Accordion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { experience, accordion } = getDictionary(Astro.props.locale);
+---
+
+<section id="esperienze" class="section bg-band">
+  <div class="section-inner">
+    <div class="eyebrow">{experience.eyebrow}</div>
+    <h2 class="h2">{experience.title}</h2>
+    <p class="lead mt-7">{experience.intro}</p>
+
+    <h3 class="h3 mt-14">{experience.recentTitle}</h3>
+    <div class="max-w-[900px]">
+      {experience.recent.map((item) => (
+        <Accordion meta={item.meta} title={item.title} labels={accordion}>
+          {item.paragraphs.map((text) => <p>{text}</p>)}
+        </Accordion>
+      ))}
+    </div>
+
+    <h3 class="h3 mt-16">{experience.researchTitle}</h3>
+    <div class="max-w-[900px]">
+      {experience.research.map((item) => (
+        <Accordion meta={item.meta} title={item.title} labels={accordion}>
+          {item.paragraphs.map((text) => <p>{text}</p>)}
+          {item.links && (
+            <>
+              <p>{item.linksIntro}</p>
+              <div class="flex !max-w-none flex-wrap gap-3">
+                {item.links.map((link) => (
+                  <a class="btn btn-small" href={trackLinks[link.id]} rel="noopener">{link.label}</a>
+                ))}
+              </div>
+            </>
+          )}
+        </Accordion>
+      ))}
+    </div>
+
+    <h3 class="h3 mt-16">{experience.careerTitle}</h3>
+    <ul class="card m-0 mt-5 max-w-[900px] list-none !px-8 !py-2">
+      {experience.career.map((entry, index) => (
+        <li
+          class:list={[
+            'flex flex-wrap gap-x-10 gap-y-2 py-6',
+            index < experience.career.length - 1 && 'border-b border-line',
+          ]}
+        >
+          <div class="min-w-0 flex-[0_1_190px] text-[0.9em] font-medium text-ink-muted">{entry.period}</div>
+          <div class="min-w-0 flex-[1_1_340px]">
+            <div class="item-title">{entry.title}</div>
+            {entry.place && <div class="item-note">{entry.place}</div>}
+            <p class="mt-2 mb-0 text-[0.9em] text-ink-soft">{entry.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

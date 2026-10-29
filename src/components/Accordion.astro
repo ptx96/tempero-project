@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  sub?: string;
+  meta?: string;
+  big?: boolean;
+  labels: { open: string; close: string };
+}
+
+const { title, sub, meta, big = false, labels } = Astro.props;
+---
+
+<details class:list={['acc', { big }]}>
+  <summary>
+    <span>
+      {meta && <span class="acc-meta">{meta}</span>}
+      <span class="acc-title">{title}</span>
+      {sub && <span class="acc-sub">{sub}</span>}
+    </span>
+    <span class="acc-toggle" aria-hidden="true">
+      <span class="when-closed">{labels.open}</span><span class="when-open">{labels.close}</span>
+    </span>
+  </summary>
+  <div class="body"><slot /></div>
+</details>

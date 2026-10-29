@@ -1,0 +1,26 @@
+---
+import { getDictionary, localeUrl, type Locale } from '../i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const home = localeUrl(locale);
+---
+
+<header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5 px-[clamp(24px,6vw,96px)] py-3.5">
+  <h1 class="m-0 text-[1.45em] font-medium tracking-normal">
+    <a href={home} class="text-ink no-underline hover:text-ink">
+      {t.brand.prefix}<span class="text-copper">{t.brand.glyph}</span>{t.brand.suffix}
+    </a>
+  </h1>
+  <nav aria-label={t.nav.label} class="flex flex-wrap gap-2 text-[0.75em]">
+    {t.nav.items.map((item) => (
+      <a class="nav-pill" href={`#${item.id}`}>{item.label}</a>
+    ))}
+  </nav>
+  <LanguageSwitcher locale={locale} />
+</header>

@@ -1,0 +1,26 @@
+---
+import { getDictionary, localeNames, localeTags, localeUrl, publishedLocales, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+{publishedLocales.length > 1 && (
+  <nav aria-label={t.language.label} class="flex flex-wrap gap-2 text-[0.75em]">
+    {publishedLocales.map((code) => (
+      <a
+        class="nav-pill"
+        href={localeUrl(code)}
+        lang={localeTags[code]}
+        hreflang={localeTags[code]}
+        aria-current={code === locale ? 'true' : undefined}
+      >
+        {localeNames[code]}
+      </a>
+    ))}
+  </nav>
+)}

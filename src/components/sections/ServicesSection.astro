@@ -1,0 +1,41 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import Accordion from '../Accordion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale);
+const { services, accordion } = t;
+---
+
+<section id="percorsi" class="section bg-blush">
+  <div class="section-inner">
+    <div class="eyebrow">{services.eyebrow}</div>
+    <h2 class="h2">{services.title}</h2>
+    <div class="mt-10 max-w-[900px]">
+      {services.items.map((item) => (
+        <Accordion big title={item.title} sub={item.summary} labels={accordion}>
+          {item.intro && <p>{item.intro}</p>}
+          {item.blocks.map((block) => (
+            <p>
+              <strong class="font-medium">{block.heading}</strong><br />{block.text}
+            </p>
+          ))}
+          {item.nested && (
+            <Accordion meta={item.nested.meta} title={item.nested.title} labels={accordion}>
+              {item.nested.paragraphs.map((text) => <p>{text}</p>)}
+              <p>{item.nested.listIntro}</p>
+              <ul class="dot-list">
+                {item.nested.list.map((entry) => <li>{entry}</li>)}
+              </ul>
+              <p class="!mt-4">{item.nested.closing}</p>
+            </Accordion>
+          )}
+        </Accordion>
+      ))}
+    </div>
+    <p class="lead mt-10">{services.outro}</p>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { about } = getDictionary(Astro.props.locale);
+---
+
+<section id="chi-sono" class="section">
+  <div class="section-inner flex flex-wrap gap-x-20 gap-y-12">
+    <div class="min-w-0 flex-[1_1_520px]">
+      <div class="eyebrow">{about.eyebrow}</div>
+      <h2 class="h2 max-w-[18em]">{about.title}</h2>
+      <p class="mt-8 mb-0 max-w-[34em]">{about.paragraphs[0]}</p>
+      <p class="mt-6 mb-0 max-w-[34em]">{about.paragraphs[1]}</p>
+    </div>
+    <ul class="rule-list m-0 min-w-0 flex-[1_1_280px] list-none self-start p-0">
+      {about.facts.map((fact) => (
+        <li class="rule-item">
+          <div class="item-title">{fact.title}</div>
+          <div class="item-note">{fact.note}</div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

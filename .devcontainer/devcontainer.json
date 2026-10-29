@@ -1,0 +1,9 @@
+
+{
+  "name": "Astro Website",
+  "dockerComposeFile": "compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "forwardPorts": [4321],
+  "shutdownAction": "stopCompose"
+}
