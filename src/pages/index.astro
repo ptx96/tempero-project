@@ -1,10 +1,7 @@
 ---
-const production = process.env.NETLIFY === 'true' && process.env.CONTEXT === 'production';
-const approved = process.env.TEMPERO_V83_APPROVED === 'true';
-const showV83 = !production || approved;
-const { default: Home } = showV83
-  ? await import('../components/Showcase.astro')
-  : await import('../components/HomePage.astro');
+import Showcase from '../components/Showcase.astro';
+
+const preview = import.meta.env.DEV || (process.env.NETLIFY === 'true' && process.env.CONTEXT !== 'production');
 ---
 
-<Home locale="it" noindex={!production} />
+<Showcase noindex={preview} />

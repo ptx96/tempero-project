@@ -47,7 +47,6 @@ const alternates = Astro.site && publishedLocales.length > 1
     <meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="theme-color" content={showcase ? '#f4f1ec' : '#f2eee6'} />
-    <slot name="head" />
     {showcase ? <script is:inline>
       (function () {
         var level = '0';

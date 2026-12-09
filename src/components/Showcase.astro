@@ -1,5 +1,5 @@
 ---
-import stylesheet from '../styles/showcase.css?url';
+import '../styles/showcase.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShowcaseTopics from './sections/ShowcaseTopics.astro';
 import ShowcaseAbout from './sections/ShowcaseAbout.astro';
@@ -8,21 +8,19 @@ import ShowcaseContact from './sections/ShowcaseContact.astro';
 import ShowcaseControls from './ShowcaseControls.astro';
 
 interface Props {
-  locale: 'it';
   noindex: boolean;
 }
 
-const { locale, noindex } = Astro.props;
+const { noindex } = Astro.props;
 ---
 
 <BaseLayout
-  locale={locale}
+  locale="it"
   title="tempĕro · Giovanna Calderoni"
   description="Ascolto, neuroscienze e musica. Giovanna Calderoni, facilitatrice del benessere e della creatività."
   showcase
   noindex={noindex}
 >
-  <link slot="head" rel="stylesheet" href={stylesheet} />
   <a class="skip" href="#porte">
     Vai ai contenuti
   </a>

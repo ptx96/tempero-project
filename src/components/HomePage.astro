@@ -1,5 +1,5 @@
 ---
-import stylesheet from '../styles/global.css?url';
+import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesSection from './sections/ServicesSection.astro';
 import ApproachSection from './sections/ApproachSection.astro';
@@ -13,14 +13,12 @@ import type { Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
-  noindex?: boolean;
 }
 
-const { locale, noindex } = Astro.props;
+const { locale } = Astro.props;
 ---
 
-<BaseLayout locale={locale} noindex={noindex}>
-  <link slot="head" rel="stylesheet" href={stylesheet} />
+<BaseLayout locale={locale}>
   <ServicesSection locale={locale} />
   <ApproachSection locale={locale} />
   <InviteSection locale={locale} />
