@@ -1,5 +1,10 @@
 ---
-import HomePage from '../components/HomePage.astro';
+const production = process.env.NETLIFY === 'true' && process.env.CONTEXT === 'production';
+const approved = process.env.TEMPERO_V83_APPROVED === 'true';
+const showV83 = !production || approved;
+const { default: Home } = showV83
+  ? await import('../components/Showcase.astro')
+  : await import('../components/HomePage.astro');
 ---
 
-<HomePage locale="it" />
+<Home locale="it" noindex={!production} />
