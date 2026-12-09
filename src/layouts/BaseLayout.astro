@@ -1,18 +1,19 @@
 ---
-import '../styles/global.css';
 import { getDictionary, localeTags, publishedLocales, defaultLocale, localeUrl, type Locale } from '../i18n';
 import DisplayBar from '../components/DisplayBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import showcaseFavicon from '../assets/tempero-favicon.svg?url&no-inline';
 
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
   noindex?: boolean;
+  showcase?: boolean;
 }
 
-const { locale, noindex = false } = Astro.props;
+const { locale, noindex = false, showcase = false } = Astro.props;
 const t = getDictionary(locale);
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
@@ -30,7 +31,7 @@ const alternates = Astro.site && publishedLocales.length > 1
 <html lang={localeTags[locale]}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content={showcase ? 'width=device-width, initial-scale=1, viewport-fit=cover' : 'width=device-width, initial-scale=1'} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -39,14 +40,30 @@ const alternates = Astro.site && publishedLocales.length > 1
     {alternates.length > 0 && (
       <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.code === defaultLocale)?.href} />
     )}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={showcase ? showcaseFavicon : '/favicon.svg'} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="theme-color" content="#f2eee6" />
-    <script is:inline>
+    <meta name="theme-color" content={showcase ? '#f4f1ec' : '#f2eee6'} />
+    <slot name="head" />
+    {showcase ? <script is:inline>
+      (function () {
+        var level = '0';
+        try {
+          var stored = localStorage.getItem('tp-lv4');
+          if (/^[0-3]$/.test(stored || '')) {
+            level = stored;
+          } else {
+            var legacy = JSON.parse(localStorage.getItem('tempero-display') || '{}');
+            if (legacy && (legacy.large || legacy.airy || legacy.atkinson)) level = '1';
+          }
+        } catch (e) {}
+        document.documentElement.dataset.reading = level;
+        document.documentElement.classList.add('js');
+      })();
+    </script> : <script is:inline>
       // Apply saved display preferences before first paint to avoid a flash.
       (function () {
         var root = document.documentElement;
@@ -58,22 +75,26 @@ const alternates = Astro.site && publishedLocales.length > 1
           });
         } catch (e) {}
       })();
-    </script>
+    </script>}
   </head>
   <body>
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-copper focus:px-4 focus:py-2 focus:text-paper"
-    >
-      {t.skipLink}
-    </a>
-    <DisplayBar locale={locale} />
-    <div class="ruler-band ruler-top" aria-hidden="true"></div>
-    <div class="ruler-band ruler-bottom" aria-hidden="true"></div>
-    <SiteHeader locale={locale} />
-    <main id="main">
-      <slot />
-    </main>
-    <SiteFooter locale={locale} />
+    {showcase ? <slot /> : (
+      <>
+        <a
+          href="#main"
+          class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-copper focus:px-4 focus:py-2 focus:text-paper"
+        >
+          {t.skipLink}
+        </a>
+        <DisplayBar locale={locale} />
+        <div class="ruler-band ruler-top" aria-hidden="true"></div>
+        <div class="ruler-band ruler-bottom" aria-hidden="true"></div>
+        <SiteHeader locale={locale} />
+        <main id="main">
+          <slot />
+        </main>
+        <SiteFooter locale={locale} />
+      </>
+    )}
   </body>
 </html>

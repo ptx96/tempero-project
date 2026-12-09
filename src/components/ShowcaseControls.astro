@@ -1,0 +1,153 @@
+---
+import ShowcaseBrand from './ShowcaseBrand.astro';
+
+const levels = [
+  { name: 'Standard', description: "Il sito com'è.", short: "il sito com'è" },
+  { name: 'Media', description: 'Testo più grande, più spazio e font Atkinson.', short: 'più leggibile' },
+  {
+    name: 'Forte',
+    description: 'In più: sfondo bianco e pannelli piatti, tutto allineato.',
+    short: 'senza decori',
+  },
+  {
+    name: 'Estrema',
+    description: "Una sola colonna, testo molto grande, solo l'essenziale.",
+    short: "solo l'essenziale",
+  },
+];
+const pages = [
+  { id: 'porte', name: 'Tasti', description: 'Gli ambiti di cui mi occupo.' },
+  { id: 'prove', name: 'Chi sono', description: 'Formazione e prove.' },
+  { id: 'percorso', name: 'Il percorso', description: 'Come si lavora insieme.' },
+  { id: 'contatto', name: 'Contatto', description: 'Scrivimi, parliamone.' },
+];
+const ticks = [0, 1, 2, 3].map((i) => ({
+  x: 60 - 48 * Math.cos((i * Math.PI) / 3),
+  y: 64 - 48 * Math.sin((i * Math.PI) / 3),
+}));
+---
+
+<header class="rail">
+  <a class="brand" href="#inizio" aria-label="tempĕro, inizio pagina">
+    <ShowcaseBrand />
+  </a>
+  <h1>Ascolto, neuroscienze e musica.</h1>
+  <div class="sig">
+    <p class="who">Giovanna Calderoni</p>
+    <p class="what">Facilitatrice del benessere e della creatività</p>
+  </div>
+  <div class="knob reading-knob" role="group" aria-label="Facilitazione della lettura">
+    <svg
+      id="dial"
+      viewBox="0 0 120 98"
+      role="slider"
+      tabindex="0"
+      aria-label="Livello di lettura"
+      aria-valuemin="1"
+      aria-valuemax="4"
+      aria-valuenow="1"
+      aria-valuetext="Livello 1 di 4, Standard"
+    >
+      {ticks.map(({ x, y }) => (
+        <circle class="tick" cx={x} cy={y} r="3.4" />
+      ))}
+      <circle class="dial-face" cx="60" cy="64" r="30" />
+      <rect class="needle" x="56.5" y="38" width="7" height="20" rx="3.5" />
+    </svg>
+    <div class="knob-text">
+      <div class="knob-label">Leggi a modo tuo</div>
+      <div class="knob-value" id="reading-value" aria-live="polite">
+        Livello 1 di 4 · Standard
+      </div>
+      <div class="knob-description" id="reading-description">
+        {levels[0].description}
+      </div>
+      <div class="knob-buttons">
+        {levels.map((level, i) => (
+          <button
+            type="button"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`Livello ${i + 1} di 4: ${level.name}`}
+            data-level={i}
+            data-name={level.name}
+            data-description={level.description}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <nav class="knob page-knob" aria-label="Pagine del sito">
+    <svg id="page-dial" viewBox="0 0 120 98" aria-hidden="true">
+      {ticks.map(({ x, y }) => (
+        <circle class="tick" cx={x} cy={y} r="3.4" />
+      ))}
+      <circle class="dial-face" cx="60" cy="64" r="30" />
+      <rect class="needle" x="56.5" y="38" width="7" height="20" rx="3.5" />
+    </svg>
+    <div class="knob-text">
+      <div class="knob-label">Pagine</div>
+      <div class="knob-value" id="page-value">
+        Pagina 1 di 4 · Tasti
+      </div>
+      <div class="knob-description" id="page-description">
+        {pages[0].description}
+      </div>
+      <div class="knob-buttons">
+        {pages.map((page, i) => (
+          <a
+            href={`#${page.id}`}
+            aria-label={`Vai a: ${page.name}`}
+            aria-current={i === 0 ? 'location' : undefined}
+            data-page={i}
+            data-name={page.name}
+            data-description={page.description}
+          >
+            {i + 1}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+  <nav class="nx" aria-label="Altre parti della pagina">
+    <a class="btn" href="#prove">
+      Chi sono e le prove
+    </a>
+    <a class="btn" href="#contatto">
+      Contatto
+    </a>
+  </nav>
+</header>
+
+<nav class="dock" aria-label="Navigazione del sito">
+  <button
+    type="button"
+    class="dock-reading"
+    aria-expanded="false"
+    aria-controls="reading-sheet"
+    aria-label="Leggi a modo tuo: scegli il livello"
+  >
+    Aa <span>Leggi</span>
+  </button>
+  <div class="dock-pages" role="group" aria-label="Pagine del sito">
+    {pages.map((page, i) => (
+      <a href={`#${page.id}`} aria-label={`Vai a: ${page.name}`} data-page={i}>
+        {i + 1}
+      </a>
+    ))}
+  </div>
+  <a class="dock-next" href="#prove" aria-label="Vai a: Chi sono">
+    <span>Avanti ↓</span>
+    <small>Chi sono</small>
+  </a>
+  <div class="reading-sheet" id="reading-sheet" role="group" aria-label="Livello di lettura" hidden>
+    <p>Leggi a modo tuo</p>
+    {levels.map((level, i) => (
+      <button type="button" data-level={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {i + 1} · {level.name}
+        <small>{level.short}</small>
+      </button>
+    ))}
+  </div>
+</nav>

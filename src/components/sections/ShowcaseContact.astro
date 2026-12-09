@@ -1,0 +1,127 @@
+---
+import { socialLinks } from '../../config/site';
+import { getDictionary } from '../../i18n';
+import ShowcaseBrand from '../ShowcaseBrand.astro';
+
+const { form } = getDictionary('it').contact;
+const unavailable = 'Il modulo non è ancora collegato: il messaggio non è stato inviato.';
+const netlify = process.env.NETLIFY === 'true';
+---
+
+<section class="s pg" id="contatto" aria-labelledby="contact-title">
+  <span class="section-anchor" id="contatti"></span>
+  <span class="section-anchor" id="invito"></span>
+  <div class="hd">
+    <p class="eyebrow">Contatto</p>
+    <h2 class="big" id="contact-title">
+      Cosa senti di dover <span class="u">ascoltare?</span>
+    </h2>
+  </div>
+  <div class="g2">
+    <div>
+      <p class="bio">Costruiamo insieme la strada.</p>
+      <div class="soc">
+        {socialLinks.map(({ href, label }) => (
+          <a class="btn" href={href}>
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <form
+        class="form"
+        id="contact-form"
+        name="contact"
+        action="/"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-contact-form
+        data-sending-label={form.sending}
+        data-unavailable={netlify ? undefined : unavailable}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden>
+          <label>
+            {form.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+        <div class="field">
+          <label for="f-name">Nome e cognome</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="f-amb">Di cosa ti interessa parlare</label>
+          <select id="f-amb" name="ambito">
+            <option>Non lo so ancora</option>
+            <option>Musica e benessere</option>
+            <option>Artisti e DJ-producer</option>
+            <option>Sport</option>
+            <option>Ambienti sonori</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Raccontami di cosa hai bisogno</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </div>
+        <div class="chk">
+          <input id="f-privacy" name="privacy" type="checkbox" required />
+          <label for="f-privacy">
+            Ho letto l'
+            <a href="#privacy" id="privacy-link">
+              informativa sulla privacy
+            </a>{' '}
+            e acconsento al trattamento dei miei dati per essere ricontattato.
+          </label>
+        </div>
+        <div>
+          <button class="btn dark" type="submit">
+            Invia il messaggio
+          </button>
+          <p role="status" data-form-success hidden>
+            {form.success}
+          </p>
+          <p role="alert" data-form-error hidden>
+            {netlify ? form.error : unavailable}
+          </p>
+          {!netlify && (
+            <noscript>
+              <p>{unavailable}</p>
+            </noscript>
+          )}
+        </div>
+      </form>
+      <details class="pv" id="privacy">
+        <summary>Informativa sul trattamento dei dati</summary>
+        <p>
+          Titolare del trattamento è Giovanna Calderoni. I dati che inserisci nel modulo (nome, email, messaggio)
+          servono solo per risponderti e per valutare insieme una collaborazione.
+        </p>
+        <p>
+          Non vengono venduti né ceduti a terzi per scopi commerciali. Possono essere gestiti dal servizio tecnico
+          che inoltra i messaggi del modulo. Li conserviamo per il tempo necessario a rispondere e poi, se non
+          nasce una collaborazione, li cancelliamo.
+        </p>
+        <p>
+          Puoi chiedere in qualsiasi momento accesso, correzione o cancellazione dei tuoi dati scrivendo tramite
+          questo stesso modulo.
+        </p>
+      </details>
+    </div>
+  </div>
+  <footer>
+    <span class="lock">
+      <ShowcaseBrand />
+    </span>
+    <span>Giovanna Calderoni</span>
+  </footer>
+</section>
+
+<script>
+  import '../../scripts/contact-form';
+</script>

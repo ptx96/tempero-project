@@ -1,0 +1,193 @@
+---
+import { trackLinks } from '../../config/site';
+---
+
+<section class="pg" id="porte" aria-label="Apertura" tabindex="-1">
+  <span class="section-anchor" id="percorsi"></span>
+  <p class="hint" id="hint">
+    Premi un tasto per scoprire
+  </p>
+  <div class="stage">
+    <div class="pads" role="group" aria-labelledby="hint">
+      <button
+        class="pad"
+        type="button"
+        aria-expanded="false"
+        aria-controls="p-mb"
+        style="--c:var(--mb);--n:#8fd0ff;"
+      >
+        <span class="top">
+          <span class="tp glass">
+            <span>01</span>
+            <span class="led" aria-hidden="true"></span>
+          </span>
+          <span class="op" aria-hidden="true"></span>
+        </span>
+        <span class="tx glass">
+          <span class="nm">Musica e benessere</span>
+          <span class="ln">In struttura, in acqua e in cammino.</span>
+        </span>
+      </button>
+      <button
+        class="pad"
+        type="button"
+        aria-expanded="false"
+        aria-controls="p-ad"
+        style="--c:var(--ad);--n:#e040ff;"
+      >
+        <span class="top">
+          <span class="tp glass">
+            <span>02</span>
+            <span class="led" aria-hidden="true"></span>
+          </span>
+          <span class="op" aria-hidden="true"></span>
+        </span>
+        <span class="tx glass">
+          <span class="nm">
+            Artisti e <span>DJ-producer</span>
+          </span>
+          <span class="ln">Consulenze, workshop e didattica.</span>
+        </span>
+      </button>
+      <button
+        class="pad"
+        type="button"
+        aria-expanded="false"
+        aria-controls="p-sp"
+        style="--c:var(--sp);--n:#00fff0;"
+      >
+        <span class="top">
+          <span class="tp glass">
+            <span>03</span>
+            <span class="led" aria-hidden="true"></span>
+          </span>
+          <span class="op" aria-hidden="true"></span>
+        </span>
+        <span class="tx glass">
+          <span class="nm">Sport</span>
+          <span class="ln">Preparazione mentale.</span>
+        </span>
+      </button>
+      <button
+        class="pad"
+        type="button"
+        aria-expanded="false"
+        aria-controls="p-as"
+        style="--c:var(--as);--n:#fff200;"
+      >
+        <span class="top">
+          <span class="tp glass">
+            <span>04</span>
+            <span class="led" aria-hidden="true"></span>
+          </span>
+          <span class="op" aria-hidden="true"></span>
+        </span>
+        <span class="tx glass">
+          <span class="nm">Ambienti sonori</span>
+          <span class="ln">Ascolto e stimolazione sensoriale.</span>
+        </span>
+      </button>
+    </div>
+    <div class="panel" id="p-mb" role="region" aria-label="Musica e benessere" style="--c:var(--mb)" hidden>
+      <button class="btn x-close" type="button">
+        Chiudi
+      </button>
+      <h2>
+        <span class="chip"></span>Musica e benessere
+      </h2>
+      <p class="lead">
+        Musicoterapia in struttura, in acqua e in cammino. Cambia il luogo, non l'idea: usare ascolto, ritmo e
+        suono per esprimersi e stare in relazione.
+      </p>
+      <ul>
+        <li>
+          <b>In struttura</b>: centri diurni, RSA, strutture riabilitative. Persone anziane, con Parkinson, con
+          afasia, bambini.
+        </li>
+        <li>
+          <b>In acqua</b>: la musica entra in piscina nel corso di acquaticità per mamma e bebè, con ambienti
+          sonori marini.
+        </li>
+        <li>
+          <b>In cammino</b>: musicoterapia e trekking in ambiente naturale (progetto in partenza).
+        </li>
+      </ul>
+      <p class="x extra">Con la qualifica di musicoterapeuta in formazione. Non è necessario saper suonare.</p>
+      <a class="btn dark go" href="#contatto" data-a="Musica e benessere">
+        Scrivimi per questo
+      </a>
+    </div>
+    <div class="panel" id="p-ad" role="region" aria-label="Artisti e DJ-producer" style="--c:var(--ad)" hidden>
+      <button class="btn x-close" type="button">
+        Chiudi
+      </button>
+      <h2>
+        <span class="chip"></span>Artisti e DJ-producer
+      </h2>
+      <p class="lead">Consulenze e mental coaching per artisti dell'elettronica e della musica.</p>
+      <ul>
+        <li>
+          <b>Consulenza e affiancamento</b>: percorsi individuali e supporto ai progetti, anche negli studi di
+          produzione.
+        </li>
+        <li>
+          <b>Workshop e laboratori</b>: elettronica insieme a neuroscienze, antropologia e musicoterapia.
+        </li>
+        <li>
+          <b>Didattica</b>: DJing e basi della produzione, in percorsi individuali.
+        </li>
+      </ul>
+      <a class="btn dark go" href="#contatto" data-a="Artisti e DJ-producer">
+        Scrivimi per questo
+      </a>
+    </div>
+    <div class="panel" id="p-sp" role="region" aria-label="Sport" style="--c:var(--sp)" hidden>
+      <button class="btn x-close" type="button">
+        Chiudi
+      </button>
+      <h2>
+        <span class="chip"></span>Sport
+      </h2>
+      <p class="lead">Preparazione mentale nello sport.</p>
+      <ul>
+        <li>
+          <b>Consapevolezza e risorse</b>: riconoscere i propri bisogni e valorizzare ciò che è importante per sé.
+        </li>
+        <li>
+          <b>Esperienza sul campo</b>: tirocinio nel nuoto agonistico, dai bambini agli adulti e ai master.
+        </li>
+      </ul>
+      <a class="btn dark go" href="#contatto" data-a="Sport">
+        Scrivimi per questo
+      </a>
+    </div>
+    <div class="panel" id="p-as" role="region" aria-label="Ambienti sonori" style="--c:var(--as)" hidden>
+      <button class="btn x-close" type="button">
+        Chiudi
+      </button>
+      <h2>
+        <span class="chip"></span>Ambienti sonori
+      </h2>
+      <p class="lead">
+        Musica elettronica, ascolto e stimolazione sensoriale: spazi per ascoltare, distendersi e meditare.
+      </p>
+      <ul>
+        <li>
+          <b>Esperienze immersive</b>: poesia, meditazione, olfatto e musica elettronica insieme.
+        </li>
+        <li>
+          <b>DJ set e performance</b>: dalla quiete al movimento, attraverso frequenze e BPM.
+        </li>
+      </ul>
+      <p class="x extra">Da ascoltare su SoundCloud:</p>
+      <div class="sc extra">
+        <a href={trackLinks.meditation}>Meditazione e ascolto consapevole</a>
+        <a href={trackLinks.emotions}>Esplorazione emotiva</a>
+        <a href={trackLinks.inner}>Pensieri e dimensione interiore</a>
+      </div>
+      <a class="btn dark go" href="#contatto" data-a="Ambienti sonori">
+        Scrivimi per questo
+      </a>
+    </div>
+  </div>
+</section>
